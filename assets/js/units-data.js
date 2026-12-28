@@ -65,7 +65,7 @@ window.PORTFOLIO_UNITS = [
     tag: "Apps Script 雲端工具",
     tagStyle: "",
     unitTitle: "【單元6】AI 自動化與雲端工作流",
-    workTitle: "《AI 雲端自動化系統 App》",
+    workTitle: "《校園公共設施損壞報修系統》",
     href: "units/unit6.html"
   },
   {
