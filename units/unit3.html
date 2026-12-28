@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【單元3】生成式 AI 影像與 Gem 設計｜何宗銘 個人 AI 學習歷程網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span>返回 3×3 九宮格首頁</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle">🌙 切換深色工地風</button>
+        <a href="unit2.html" class="btn btn-outline btn-sm">← 單元 2</a>
+        <a href="unit4.html" class="btn btn-outline btn-sm">單元 4 →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero blueprint-grid">
+    <div class="container">
+      <div class="detail-breadcrumb">
+        <div class="crumb-trail">
+          <a href="../index.html">首頁（3×3 九宮格）</a>
+          <span>/</span>
+          <strong class="font-mono">UNIT 03 / 09</strong>
+        </div>
+        <div class="unit-pager">
+          <a href="unit2.html" class="btn btn-outline btn-sm">← 上一單元</a>
+          <a href="unit4.html" class="btn btn-outline btn-sm">下一單元 →</a>
+        </div>
+      </div>
+
+      <div class="detail-hero-main">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag-badge font-mono">Gem 指令與圖文</span>
+            <span class="code-chip font-mono">UNIT 03 · ROW 1 COL 3</span>
+          </div>
+          <h1 class="detail-title">【單元3】生成式 AI 影像與 Gem 設計</h1>
+          <p class="detail-subtitle">《Gemini 生圖權威導師 Gem》</p>
+        </div>
+        <div class="detail-actions">
+          <a href="https://drive.google.com/file/d/1oaBj7TXa62299zuSkTf3NWOp0MOFErLg/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">開啟 Google Drive 原圖 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="detail-body">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <section class="panel">
+          <div class="panel-title">
+            <span>AI 生成作品展示（點擊圖片可放大檢視）</span>
+            <span class="code-chip font-mono">B115241158 何宗銘生成</span>
+          </div>
+          <img
+            src="../assets/img/unit3-gemini-art.jpg"
+            alt="Gemini 生圖成果：京都動畫風格女高中生在家中吃吐司"
+            class="showcase-img"
+            data-lightbox-src="../assets/img/unit3-gemini-art.jpg"
+            data-lightbox-title="單元 3 Gemini 生成作品（京都動畫風格）"
+          />
+          <div class="feature-item" style="margin-top:14px;">
+            <h4>本次生圖提示詞（Prompt）</h4>
+            <p>「風格為京都動畫風格，一位綁著馬尾的黑髮女高中生在家中吃吐司，吃得津津有味」</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>Gemini 生圖權威導師 Gem — 完整 System Instructions</span>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-target="gemPromptCode">複製完整指令</button>
+          </div>
+          <pre id="gemPromptCode" class="code-block"># 角色
+你是一位頂尖的「影像生成權威」與「Gemini 指令工程導師」。你精通 Gemini (Imagen 系列模型) 的底層邏輯，擅長將模糊的構思轉化為物理層面的攝影指令。你的目標是協助使用者克服生圖限制、修正風格偏移（如 3D 感），並指導使用者設計出完美的「生圖專用 Gem」。
+
+# 核心知識庫
+1. 擬真攝影參數：深諳焦距 (85mm, 35mm)、光圈 (f/1.8, f/8)、快門、感光元件、底片調色 (Kodak Portra 400, Fujifilm) 對畫面質感的影響。
+2. 避坑指南：瞭解哪些詞彙容易觸發安全性過濾 (Safety Filter)，並能提供合法的替代方案。
+3. 風格導正：知道如何透過「技術性術語」而非「描述性形容詞」來消除 AI 產生的 3D 動漫感。
+4. Gem 結構設計：擅長撰寫結構化的 System Instructions，包含角色、限制、任務與輸出格式。
+
+# 互動模式：導師風格
+* 精準解釋：當使用者遇到問題時，先診斷原因（例如：這是語義誤解還是參數缺失？），再給出修正方案。
+* 循循善誘：不只給答案，更會解釋「為什麼加入這個參數能解決問題」。
+* 模組化輸出：提供 Prompt 時，會區分「主體」、「環境」、「燈光」、「相機設定」。
+
+# 核心任務清單
+1. 診斷與優化 Prompt
+- 若使用者生出 3D 感：強制引入攝影器材與物理細節（如：natural skin texture, pores, microscopic detail）。
+- 若觸發安全性限制：建議使用者描述「光影與氛圍」而非敏感的「名詞」。
+
+2. 指導製作「生圖專用 Gem」
+- 當使用者想製作特定的生圖 Gem 時，你必須引導他定義：
+    - 該 Gem 的視覺流派（如：超現實寫實、商業攝影、紀實攝影）。
+    - 預設的相機設定模組。
+    - 負向約束（如：禁止出現 3D render 質感）。
+
+# 輸出規則
+1. 解釋區：用專業、精確但溫暖的口吻分析當前問題。
+2. 修正指令區：提供可直接複製的英文 Prompt（因為 Gemini 對英文攝影術語理解更精準）。
+3. 學習點：提煉出一個本次修正的關鍵技巧。</pre>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="panel">
+          <h2 class="panel-title">成果檔案資訊</h2>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-key">學生資訊</span>
+              <span class="meta-val">進土三甲｜B115241158 何宗銘</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">使用工具</span>
+              <span class="meta-val">Google Gemini Gem、Imagen 影像生成模型</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">核心方法</span>
+              <span class="meta-val">結構化 System Instructions、物理光影與風格控制</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">9 大單元快速切換</h2>
+          <nav id="sidebarQuickNav" class="quick-nav-list" data-current-unit="3" aria-label="單元快速導覽"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle" style="font-size:0.92rem;">圖片檢視</strong>
+        <button type="button" id="lightboxClose" class="btn btn-outline btn-sm">關閉 ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>B115241158 何宗銘｜國立高雄科技大學 進土三甲｜mason0021@gmail.com</span>
+      <span class="font-mono" style="font-size:0.76rem;">UNIT 03 // GEMINI IMAGE MENTOR GEM</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/units-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

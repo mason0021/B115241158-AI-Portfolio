@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【單元8】本地端 AI 與資料隱私應用｜何宗銘 個人 AI 學習歷程網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span>返回 3×3 九宮格首頁</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle">🌙 切換深色工地風</button>
+        <a href="unit7.html" class="btn btn-outline btn-sm">← 單元 7</a>
+        <a href="unit9.html" class="btn btn-outline btn-sm">單元 9 →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero blueprint-grid">
+    <div class="container">
+      <div class="detail-breadcrumb">
+        <div class="crumb-trail">
+          <a href="../index.html">首頁（3×3 九宮格）</a>
+          <span>/</span>
+          <strong class="font-mono">UNIT 08 / 09</strong>
+        </div>
+        <div class="unit-pager">
+          <a href="unit7.html" class="btn btn-outline btn-sm">← 上一單元</a>
+          <a href="unit9.html" class="btn btn-outline btn-sm">下一單元 →</a>
+        </div>
+      </div>
+
+      <div class="detail-hero-main">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag-badge amber font-mono">離線 App＋Ollama</span>
+            <span class="code-chip font-mono">UNIT 08 · ROW 3 COL 2</span>
+          </div>
+          <h1 class="detail-title">【單元8】本地端 AI 與資料隱私應用</h1>
+          <p class="detail-subtitle">《工地日常安全衛生自主檢查表（離線保密網頁版）》</p>
+        </div>
+        <div class="detail-actions">
+          <a href="../apps/unit8/index.html" target="_blank" rel="noopener" class="btn btn-primary">全螢幕開啟離線保密檢查表 App ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="detail-body">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <section class="panel">
+          <div class="panel-title">
+            <span>即時互動體驗視窗（免登入、資料純本機儲存）</span>
+            <a href="../apps/unit8/index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">新分頁獨立開啟 ↗</a>
+          </div>
+          <div class="embed-frame-wrap">
+            <iframe class="app-embed-frame" src="../apps/unit8/index.html" title="工地日常安全衛生自主檢查表（離線保密網頁版）" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>Ollama 本地端部署與工地巡檢實測截圖（點擊放大）</span>
+            <span class="code-chip font-mono">3 EVIDENCE SHOTS</span>
+          </div>
+          <div class="screenshots-grid-3">
+            <figure class="screenshot-card" data-lightbox-src="../assets/img/unit8-ollama.jpg" data-lightbox-title="單元 8：本機 Ollama 地端模型部署實測畫面">
+              <img src="../assets/img/unit8-ollama.jpg" alt="Ollama 本地端模型執行實測" loading="lazy" />
+              <figcaption>01｜Ollama 本機模型實測</figcaption>
+            </figure>
+            <figure class="screenshot-card" data-lightbox-src="../assets/img/unit8-record1.jpg" data-lightbox-title="單元 8：工地安全衛生巡檢紀錄表實測畫面（一）">
+              <img src="../assets/img/unit8-record1.jpg" alt="工地安全衛生自主檢查表巡檢紀錄 1" loading="lazy" />
+              <figcaption>02｜工地安全衛生巡檢紀錄（一）</figcaption>
+            </figure>
+            <figure class="screenshot-card" data-lightbox-src="../assets/img/unit8-record2.jpg" data-lightbox-title="單元 8：工地安全衛生巡檢紀錄表實測畫面（二）">
+              <img src="../assets/img/unit8-record2.jpg" alt="工地安全衛生自主檢查表巡檢紀錄 2" loading="lazy" />
+              <figcaption>03｜工地安全衛生巡檢紀錄（二）</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">為何採用「本地端 AI＋離線保密」設計？</h2>
+          <p>
+            結合自身「營造業甲種職業安全衛生業務主管」的現場實務經驗，工地每日職安衛自主檢查紀錄往往涉及未公開工程機密、承商缺失照片與職安查核敏感情資，且地下室或工地偏遠區域常有網路不穩問題。本單元透過本機端 <strong>Ollama</strong> 執行離線 AI 輔助開發，並打造完全不依賴外部伺服器、斷網也能運作的單一 HTML 保密自主檢查表系統。
+          </p>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="panel">
+          <h2 class="panel-title">成果檔案資訊</h2>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-key">學生資訊</span>
+              <span class="meta-val">進土三甲｜B115241158 何宗銘</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">核心技術</span>
+              <span class="meta-val">Ollama 本地端 LLM、單檔離線 HTML/CSS/JS、零雲端資料外洩</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">實務結合</span>
+              <span class="meta-val">營造業甲種職安衛業務主管每日現場安全衛生查核</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">9 大單元快速切換</h2>
+          <nav id="sidebarQuickNav" class="quick-nav-list" data-current-unit="8" aria-label="單元快速導覽"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle" style="font-size:0.92rem;">圖片檢視</strong>
+        <button type="button" id="lightboxClose" class="btn btn-outline btn-sm">關閉 ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>B115241158 何宗銘｜國立高雄科技大學 進土三甲｜mason0021@gmail.com</span>
+      <span class="font-mono" style="font-size:0.76rem;">UNIT 08 // OFFLINE PRIVACY SAFETY APP</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/units-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

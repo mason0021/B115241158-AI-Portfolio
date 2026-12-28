@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【單元4】AI 多媒體與影音創作｜何宗銘 個人 AI 學習歷程網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span>返回 3×3 九宮格首頁</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle">🌙 切換深色工地風</button>
+        <a href="unit3.html" class="btn btn-outline btn-sm">← 單元 3</a>
+        <a href="unit5.html" class="btn btn-outline btn-sm">單元 5 →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero blueprint-grid">
+    <div class="container">
+      <div class="detail-breadcrumb">
+        <div class="crumb-trail">
+          <a href="../index.html">首頁（3×3 九宮格）</a>
+          <span>/</span>
+          <strong class="font-mono">UNIT 04 / 09</strong>
+        </div>
+        <div class="unit-pager">
+          <a href="unit3.html" class="btn btn-outline btn-sm">← 上一單元</a>
+          <a href="unit5.html" class="btn btn-outline btn-sm">下一單元 →</a>
+        </div>
+      </div>
+
+      <div class="detail-hero-main">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag-badge amber font-mono">YouTube 嵌入預留區</span>
+            <span class="code-chip font-mono">UNIT 04 · ROW 2 COL 1</span>
+          </div>
+          <h1 class="detail-title">【單元4】AI 多媒體與影音創作</h1>
+          <p class="detail-subtitle">《作業 4 影音成果（YouTube 嵌入展示）》</p>
+        </div>
+        <div class="detail-actions">
+          <a id="ytExternalBtn" href="#ytStage" target="_blank" rel="noopener" class="btn btn-primary" style="display:none;">前往 YouTube 觀看 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="detail-body">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <section class="panel">
+          <div class="panel-title">
+            <span>YouTube 16:9 響應式影片展示區</span>
+            <span id="ytModeBadge" class="code-chip font-mono">YOUTUBE SLOT READY</span>
+          </div>
+
+          <div id="ytStage" class="embed-frame-wrap ratio-16-9">
+            <div class="yt-placeholder">
+              <div class="yt-play-badge" aria-hidden="true">▶</div>
+              <h3 style="font-size:1.1rem;">作業 4 YouTube 影片嵌入預留空間</h3>
+              <p style="max-width:520px;font-size:0.88rem;">
+                本頁已內建響應式 16:9 YouTube 播放器。只需將你的 YouTube 網址貼入
+                <code class="font-mono">assets/js/units-data.js</code> 第 5 行的
+                <code class="font-mono">window.UNIT4_YOUTUBE_URL</code>（支援標準網址、youtu.be 短網址與 Shorts），推送後即自動完成免登入公開嵌入！
+              </p>
+              <div class="yt-test-bar">
+                <input id="ytPreviewInput" type="url" placeholder="可先在此貼上 YouTube 連結即時預覽嵌入效果..." />
+                <button type="button" id="ytPreviewBtn" class="btn btn-primary btn-sm">即時預覽</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">快速更新作業 4 影片方式</h2>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>方法一：在 GitHub 網頁版改 1 行</h4>
+              <p>進入本專案 Repo 開啟 <code class="font-mono">assets/js/units-data.js</code>，把 YouTube 連結貼進 <code class="font-mono">window.UNIT4_YOUTUBE_URL = "你的網址";</code> 後按 Commit，1 分鐘內自動上線。</p>
+            </div>
+            <div class="feature-item">
+              <h4>方法二：直接把網址丟給 AI 助理</h4>
+              <p>只要在對話中貼上你的作業 4 YouTube 連結與正式作業名稱，就能在 10 秒內替你更新並同步推送至 GitHub Pages。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="panel">
+          <h2 class="panel-title">成果檔案資訊</h2>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-key">學生資訊</span>
+              <span class="meta-val">進土三甲｜B115241158 何宗銘</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">支援格式</span>
+              <span class="meta-val">YouTube 16:9 免登入嵌入播放（手機／電腦 RWD）</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">設定檔案</span>
+              <span class="meta-val font-mono">assets/js/units-data.js</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">9 大單元快速切換</h2>
+          <nav id="sidebarQuickNav" class="quick-nav-list" data-current-unit="4" aria-label="單元快速導覽"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>B115241158 何宗銘｜國立高雄科技大學 進土三甲｜mason0021@gmail.com</span>
+      <span class="font-mono" style="font-size:0.76rem;">UNIT 04 // YOUTUBE MULTIMEDIA SLOT</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/units-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      function mountYouTube(url) {
+        const videoId = window.extractYouTubeId(url);
+        if (!videoId) return false;
+        const stage = document.getElementById("ytStage");
+        const extBtn = document.getElementById("ytExternalBtn");
+        const badge = document.getElementById("ytModeBadge");
+        stage.innerHTML =
+          '<iframe src="https://www.youtube-nocookie.com/embed/' +
+          videoId +
+          '?rel=0" title="作業 4 YouTube 影片成果" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        if (extBtn) {
+          extBtn.href = "https://www.youtube.com/watch?v=" + videoId;
+          extBtn.style.display = "inline-flex";
+        }
+        if (badge) badge.textContent = "YOUTUBE EMBEDDED ✓";
+        return true;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.UNIT4_YOUTUBE_URL) {
+          mountYouTube(window.UNIT4_YOUTUBE_URL);
+        }
+        const btn = document.getElementById("ytPreviewBtn");
+        const input = document.getElementById("ytPreviewInput");
+        if (btn && input) {
+          btn.addEventListener("click", function () {
+            if (!mountYouTube(input.value)) {
+              alert("請貼上有效的 YouTube 影片連結（例如 https://youtu.be/... 或 https://www.youtube.com/watch?v=...）");
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

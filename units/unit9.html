@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【單元9】AI Agent Skills 與進度視覺化｜何宗銘 個人 AI 學習歷程網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span>返回 3×3 九宮格首頁</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle">🌙 切換深色工地風</button>
+        <a href="unit8.html" class="btn btn-outline btn-sm">← 單元 8</a>
+        <a href="../index.html" class="btn btn-outline btn-sm">⌂ 首頁九宮格</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero blueprint-grid">
+    <div class="container">
+      <div class="detail-breadcrumb">
+        <div class="crumb-trail">
+          <a href="../index.html">首頁（3×3 九宮格）</a>
+          <span>/</span>
+          <strong class="font-mono">UNIT 09 / 09</strong>
+        </div>
+        <div class="unit-pager">
+          <a href="unit8.html" class="btn btn-outline btn-sm">← 上一單元</a>
+          <a href="../index.html" class="btn btn-outline btn-sm">⌂ 返回首頁</a>
+        </div>
+      </div>
+
+      <div class="detail-hero-main">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag-badge font-mono">GitHub Pages＋Mermaid</span>
+            <span class="code-chip font-mono">UNIT 09 · ROW 3 COL 3</span>
+          </div>
+          <h1 class="detail-title">【單元9】AI Agent Skills 與進度視覺化</h1>
+          <p class="detail-subtitle">《工地進度甘特圖與里程碑視覺化 App》</p>
+        </div>
+        <div class="detail-actions">
+          <a href="https://mason0021.github.io/B115241158-Homework-ch9/" target="_blank" rel="noopener" class="btn btn-primary">全螢幕開啟線上甘特圖 App ↗</a>
+          <a href="https://github.com/mason0021/B115241158-Homework-ch9" target="_blank" rel="noopener" class="btn btn-outline">檢視 GitHub 原始碼 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="detail-body">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <section class="panel">
+          <div class="panel-title">
+            <span>線上互動式甘特圖系統即時預覽（免登入）</span>
+            <a href="https://mason0021.github.io/B115241158-Homework-ch9/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">新分頁獨立開啟 ↗</a>
+          </div>
+          <div class="embed-frame-wrap">
+            <iframe class="app-embed-frame" src="https://mason0021.github.io/B115241158-Homework-ch9/" title="工地進度甘特圖與里程碑視覺化 App" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>雙引擎甘特圖 — Mermaid 語法即時渲染與原始碼</span>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-target="mermaidSource">複製 schedule.mmd</button>
+          </div>
+          <div style="overflow-x:auto;background:#ffffff;border:1px solid var(--outline-variant);border-radius:6px;padding:16px;margin-bottom:14px;">
+            <div class="mermaid">
+gantt
+    title 信義商辦大樓新建工程 — 施工進度甘特圖
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+    section 前期準備
+    整地放樣 (大安綜合營造) :done, item1, 2026-10-05, 14d
+    開工動土典禮 :done, milestone, item2, 2026-10-19, 0d
+    section 基礎工程
+    連續壁與擋土支撐 (宏基大地基礎工程) :done, item3, 2026-10-20, 22d
+    基礎開挖 (宏基大地基礎工程) :crit, active, item4, 2026-11-11, 24d
+    section 結構工程
+    地下室結構 (永固鋼構工程) :active, item5, 2026-12-03, 32d
+    地上主體鋼構吊裝 (永固鋼構工程) :active, item6, 2027-01-02, 28d
+    上樑典禮 :crit, milestone, item7, 2027-01-30, 0d
+    section 防水與裝修
+    屋頂防水 (頂尖防水科技) :crit, active, item8, 2027-01-25, 18d
+    外牆帷幕與室內裝修 (立鼎室內裝修) :active, item9, 2027-02-04, 26d
+    section 機電與驗收
+    機電消防系統測試 (華泰機電工程) :active, item10, 2027-02-18, 16d
+    竣工驗收 :crit, milestone, item11, 2027-03-08, 0d
+            </div>
+          </div>
+          <pre id="mermaidSource" class="code-block">%% 工地進度甘特圖與里程碑視覺化 — Mermaid 語法範本
+gantt
+    title 信義商辦大樓新建工程 — 施工進度甘特圖
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+    todayMarker stroke-width:2px,stroke:#bf4520,opacity:0.85
+
+    section 前期準備
+    整地放樣 (大安綜合營造) :done, item1, 2026-10-05, 14d
+    ★ 開工動土典禮 (業主與監造團隊) :done, milestone, item2, 2026-10-19, 0d
+
+    section 基礎工程
+    連續壁與擋土支撐 (宏基大地基礎工程) :done, item3, 2026-10-20, 22d
+    基礎開挖 (宏基大地基礎工程) :crit, active, item4, 2026-11-11, 24d
+
+    section 結構工程
+    地下室結構 (永固鋼構工程) :active, item5, 2026-12-03, 32d
+    地上主體鋼構吊裝 (永固鋼構工程) :active, item6, 2027-01-02, 28d
+    ★ 上樑典禮 (業主與監造團隊) :crit, milestone, item7, 2027-01-30, 0d
+
+    section 防水與裝修
+    屋頂防水 (頂尖防水科技) :crit, active, item8, 2027-01-25, 18d
+    外牆帷幕與室內裝修 (立鼎室內裝修) :active, item9, 2027-02-04, 26d
+
+    section 機電與驗收
+    機電消防系統測試 (華泰機電工程) :active, item10, 2027-02-18, 16d
+    ★ 竣工驗收 (業主與監造團隊) :crit, milestone, item11, 2027-03-08, 0d</pre>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">核心功能亮點（套用 AI Agent Skills 打造）</h2>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>完整工程項目 CRUD 與資料匯出</h4>
+              <p>支援新增、編輯、刪除工項與關鍵里程碑（開工、上樑、竣工驗收），即時儲存於 localStorage 並支援 JSON 匯出入。</p>
+            </div>
+            <div class="feature-item">
+              <h4>雙視覺化引擎與紅燈延遲警示</h4>
+              <p>同時整合 SVG 互動式甘特圖（可匯出 .svg）與 Mermaid 甘特圖編譯器，延遲工項自動啟動閃爍紅燈警戒燈號。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="panel">
+          <h2 class="panel-title">成果檔案資訊</h2>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-key">學生資訊</span>
+              <span class="meta-val">進土三甲｜B115241158 何宗銘</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">套用 AI Skills</span>
+              <span class="meta-val font-mono">mermaid-diagrams, diagram-design</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">線上網址</span>
+              <span class="meta-val font-mono" style="word-break:break-all;font-size:0.78rem;"><a href="https://mason0021.github.io/B115241158-Homework-ch9/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">https://mason0021.github.io/B115241158-Homework-ch9/</a></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">9 大單元快速切換</h2>
+          <nav id="sidebarQuickNav" class="quick-nav-list" data-current-unit="9" aria-label="單元快速導覽"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>B115241158 何宗銘｜國立高雄科技大學 進土三甲｜mason0021@gmail.com</span>
+      <span class="font-mono" style="font-size:0.76rem;">UNIT 09 // GANTT &amp; MILESTONE VISUALIZER</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/units-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "loose" });
+    }
+  </script>
+</body>
+</html>

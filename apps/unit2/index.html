@@ -1,0 +1,305 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B115241158何宗銘專用提示詞App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-image: radial-gradient(circle at top right, #3b82f6, #8b5cf6, #ec4899);
+            background-attachment: fixed;
+        }
+        /* Custom Scrollbar for textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.5); 
+            border-radius: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.8); 
+        }
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .toast-enter {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        .toast-enter-active {
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toast-leave {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast-leave-active {
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 text-gray-800">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 w-full max-w-sm px-4 pointer-events-none"></div>
+
+    <!-- Main Application Container -->
+    <main class="glass w-full max-w-4xl rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden">
+        
+        <!-- Decorative background elements inside the card -->
+        <div class="absolute -top-20 -left-20 w-40 h-40 bg-purple-300 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-blob"></div>
+        <div class="absolute -bottom-20 -right-20 w-40 h-40 bg-pink-300 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-blob animation-delay-2000"></div>
+
+        <!-- Header -->
+        <header class="text-center mb-10 relative z-10">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black mb-4 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-700">
+                B115241158<br class="hidden sm:block md:hidden">何宗銘專用提示詞App
+            </h1>
+            <p class="text-gray-500 font-medium">輸入您的初步想法，AI 將為您淬鍊出最專業的提示詞 (Prompt)</p>
+        </header>
+
+        <div class="space-y-8 relative z-10">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- User Input Area -->
+                <section class="flex flex-col h-full">
+                    <label for="inputText" class="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                        <i class="ph ph-pencil-simple-line text-lg text-blue-600"></i>
+                        您的原始想法 / 文字
+                    </label>
+                    <textarea id="inputText" rows="8" placeholder="例如：幫我寫一個關於太空旅行的故事，主角是一隻狗..." 
+                        class="w-full flex-grow p-4 bg-white/70 border border-gray-200 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow text-gray-700 leading-relaxed"></textarea>
+                </section>
+
+                <!-- AI Output Area -->
+                <section class="flex flex-col h-full">
+                    <label for="outputText" class="flex items-center justify-between text-sm font-bold text-gray-700 mb-2">
+                        <span class="flex items-center gap-2">
+                            <i class="ph ph-magic-wand text-lg text-pink-600"></i>
+                            生成的優化提示詞
+                        </span>
+                    </label>
+                    <textarea id="outputText" rows="8" placeholder="AI 生成的專業提示詞將會顯示在這裡..." 
+                        class="w-full flex-grow p-4 bg-purple-50/50 border border-purple-100 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-pink-500 transition-shadow text-gray-800 leading-relaxed"></textarea>
+                </section>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6">
+                <button id="generateBtn" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none">
+                    <i class="ph ph-sparkle text-2xl"></i>
+                    <span>生成提示詞</span>
+                    <!-- Loading Spinner (Hidden by default) -->
+                    <i class="ph ph-spinner animate-spin text-2xl hidden" id="loadingSpinner"></i>
+                </button>
+
+                <button id="copyBtn" class="w-full sm:w-auto px-8 py-4 bg-white text-purple-700 border border-purple-200 hover:bg-purple-50 rounded-xl font-bold text-lg shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    <i class="ph ph-copy text-2xl"></i>
+                    <span>一鍵加入剪貼簿</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const toastContainer = document.getElementById('toast-container');
+
+        // 請在此處填寫您的真實 API Key 以供伺服器運行
+        const API_KEY = "";
+
+        // Custom Toast Function (Replaces standard alert)
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            
+            // Set styles based on type
+            let bgColor, iconClass;
+            switch(type) {
+                case 'success':
+                    bgColor = 'bg-green-500';
+                    iconClass = 'ph-check-circle';
+                    break;
+                case 'error':
+                    bgColor = 'bg-red-500';
+                    iconClass = 'ph-warning-circle';
+                    break;
+                case 'warning':
+                    bgColor = 'bg-yellow-500';
+                    iconClass = 'ph-warning';
+                    break;
+                default:
+                    bgColor = 'bg-blue-500';
+                    iconClass = 'ph-info';
+            }
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 toast-enter pointer-events-auto w-full`;
+            toast.innerHTML = `
+                <i class="ph ${iconClass} text-xl flex-shrink-0"></i>
+                <span class="font-medium text-sm flex-grow">${message}</span>
+                <button class="hover:text-gray-200 transition-colors" onclick="this.parentElement.remove()">
+                    <i class="ph ph-x"></i>
+                </button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Trigger animation
+            requestAnimationFrame(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-enter-active');
+            });
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('toast-enter-active');
+                toast.classList.add('toast-leave-active');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300); // match transition duration
+            }, 3000);
+        }
+
+        // Copy to Clipboard (Using execCommand as per rules)
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = outputText.value.trim();
+            
+            if (!textToCopy) {
+                showToast('沒有可以複製的提示詞！', 'warning');
+                return;
+            }
+
+            try {
+                // Use execCommand for iframe compatibility
+                outputText.select();
+                outputText.setSelectionRange(0, 99999); // For mobile devices
+                
+                const successful = document.execCommand('copy');
+                
+                // Deselect text after copying
+                window.getSelection().removeAllRanges();
+
+                if (successful) {
+                    showToast('已成功複製到剪貼簿！', 'success');
+                } else {
+                    showToast('複製失敗，請手動選取複製。', 'error');
+                }
+            } catch (err) {
+                console.error('Oops, unable to copy', err);
+                showToast('瀏覽器不支援自動複製，請手動複製。', 'error');
+            }
+        });
+
+        // Generate Prompt Logic
+        generateBtn.addEventListener('click', async () => {
+            const userPrompt = inputText.value.trim();
+
+            if (!userPrompt) {
+                showToast('請輸入您的原始想法或文字', 'warning');
+                inputText.focus();
+                return;
+            }
+
+            if (!API_KEY) {
+                showToast('請在程式碼中填寫您的 API Key 才能使用生成功能喔！', 'error');
+                return;
+            }
+
+            // Set UI to loading state
+            setLoadingState(true);
+            outputText.value = '';
+
+            try {
+                // Construct the payload for Gemini 2.5 Flash with detailed prompt engineering instructions
+                const systemInstruction = "你是一位頂級的 AI 提示詞工程師 (Prompt Engineer)。你的任務是根據使用者提供的簡短想法或文字，擴充並設計出一個完美、詳細、高品質且能最大化 AI 模型效能的提示詞 (Prompt)。請特別針對視覺生成加入豐富的細節，例如：時尚攝影風格、角色建模細節、光影效果、鏡頭角度、以及整體美學風格等。請直接輸出最終的提示詞，不要包含任何多餘的解釋、自我介紹或對話。";
+                
+                const payload = {
+                    contents: [{
+                        parts: [{ text: userPrompt }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction }]
+                    }
+                };
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.error?.message || 'API 請求失敗，請檢查 API Key 是否正確。');
+                }
+
+                const result = await response.json();
+                
+                // Extract text from response
+                if (result.candidates && result.candidates.length > 0 && 
+                    result.candidates[0].content && result.candidates[0].content.parts && 
+                    result.candidates[0].content.parts.length > 0) {
+                    
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    outputText.value = generatedText.trim();
+                    showToast('提示詞生成成功！', 'success');
+                } else {
+                    throw new Error('未收到預期的生成結果');
+                }
+
+            } catch (error) {
+                console.error('Generation Error:', error);
+                showToast(`錯誤: ${error.message}`, 'error');
+                outputText.value = `生成失敗：\n${error.message}`;
+            } finally {
+                // Remove loading state
+                setLoadingState(false);
+            }
+        });
+
+        // Helper to toggle button loading state
+        function setLoadingState(isLoading) {
+            const btnText = generateBtn.querySelector('span');
+            const icon = generateBtn.querySelector('.ph-sparkle');
+            
+            if (isLoading) {
+                generateBtn.disabled = true;
+                btnText.textContent = '生成中...';
+                icon.classList.add('hidden');
+                loadingSpinner.classList.remove('hidden');
+            } else {
+                generateBtn.disabled = false;
+                btnText.textContent = '生成提示詞';
+                icon.classList.remove('hidden');
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+    </script>
+<script src="/lib/enable.js" type="text/javascript"></script></body>
+</html>
+```

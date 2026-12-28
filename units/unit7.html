@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【單元7】AI 輔助全端資料庫系統｜何宗銘 個人 AI 學習歷程網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span>返回 3×3 九宮格首頁</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle">🌙 切換深色工地風</button>
+        <a href="unit6.html" class="btn btn-outline btn-sm">← 單元 6</a>
+        <a href="unit8.html" class="btn btn-outline btn-sm">單元 8 →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero blueprint-grid">
+    <div class="container">
+      <div class="detail-breadcrumb">
+        <div class="crumb-trail">
+          <a href="../index.html">首頁（3×3 九宮格）</a>
+          <span>/</span>
+          <strong class="font-mono">UNIT 07 / 09</strong>
+        </div>
+        <div class="unit-pager">
+          <a href="unit6.html" class="btn btn-outline btn-sm">← 上一單元</a>
+          <a href="unit8.html" class="btn btn-outline btn-sm">下一單元 →</a>
+        </div>
+      </div>
+
+      <div class="detail-hero-main">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag-badge font-mono">PythonAnywhere 全端系統</span>
+            <span class="code-chip font-mono">UNIT 07 · ROW 3 COL 1</span>
+          </div>
+          <h1 class="detail-title">【單元7】AI 輔助全端資料庫系統</h1>
+          <p class="detail-subtitle">《土木工地日常行政與材料進出貨管理系統》</p>
+        </div>
+        <div class="detail-actions">
+          <a href="https://mason0021.pythonanywhere.com/" target="_blank" rel="noopener" class="btn btn-primary">開啟線上互動系統（PythonAnywhere）↗</a>
+          <a href="../assets/docs/unit7-manual.pdf" target="_blank" rel="noopener" class="btn btn-outline">檢視／下載 5 頁操作說明書 PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="detail-body">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <section class="panel">
+          <div class="panel-title">
+            <span>專案概述與工地痛點解決</span>
+            <span class="code-chip font-mono">FLASK + SQLITE</span>
+          </div>
+          <p>
+            專為土木工地與營造廠日常行政打造之輕量級全端資料庫管理系統，採用 <strong>Python Flask + SQLite 單一關聯資料庫（6 張資料表含外鍵約束）+ 響應式網頁介面</strong>，部署於 PythonAnywhere 雲端主機，資料永久保存不休眠，徹底解決紙本簽收單遺失、庫存缺料無預警及月底請款對帳耗時等工地核心痛點。
+          </p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>工地總覽儀表板與視覺化圖表</h4>
+              <p>即時彙總缺料品項、未結清進貨金額、零用金餘額與逾期機具，內建材料安全庫存長條圖與零用金圓餅圖。</p>
+            </div>
+            <div class="feature-item">
+              <h4>材料進出貨管理與紅燈叫料警示</h4>
+              <p>自動核算即時庫存（累計進貨 − 累計領料），低於安全庫存自動亮紅燈，並具後端防負庫存驗證。</p>
+            </div>
+            <div class="feature-item">
+              <h4>協力廠商名錄與 5% 含稅請款對帳</h4>
+              <p>SQL JOIN 自動統計各廠商供貨筆數與交易額，支援「未請款 → 已請款 → 已付款」三階段狀態一鍵寫回。</p>
+            </div>
+            <div class="feature-item">
+              <h4>行政零用金、機具租借與 Excel 匯出</h4>
+              <p>雙向收支核算、機具逾期紅燈提醒，五大業務報表一鍵匯出 UTF-8 BOM CSV，Excel 開啟繁中完全不亂碼。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>系統操作說明書（5 頁圖文完整預覽）</span>
+            <a href="../assets/docs/unit7-manual.pdf" download="b115241158系統操作說明書_5頁圖文版.pdf" class="btn btn-outline btn-sm">下載 PDF 原檔</a>
+          </div>
+          <div id="pdfViewer" class="pdf-viewer-wrap">
+            <p id="pdfStatus" class="pdf-status">正在載入 5 頁圖文系統操作說明書...</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="panel">
+          <h2 class="panel-title">成果檔案資訊</h2>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-key">學生資訊</span>
+              <span class="meta-val">進土三甲｜B115241158 何宗銘</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">線上網址</span>
+              <span class="meta-val font-mono" style="word-break:break-all;font-size:0.78rem;"><a href="https://mason0021.pythonanywhere.com/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">https://mason0021.pythonanywhere.com/</a></span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">使用技術</span>
+              <span class="meta-val">Python Flask、SQLite 關聯資料庫、RESTful API、RWD Canvas 圖表、PythonAnywhere</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">實務應用場景</span>
+              <span class="meta-val">營造工地材料進出貨、協力商對帳、零用金與機具租借管理</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">9 大單元快速切換</h2>
+          <nav id="sidebarQuickNav" class="quick-nav-list" data-current-unit="7" aria-label="單元快速導覽"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>B115241158 何宗銘｜國立高雄科技大學 進土三甲｜mason0021@gmail.com</span>
+      <span class="font-mono" style="font-size:0.76rem;">UNIT 07 // FULL-STACK SITE ADMIN DB</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/units-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.renderPdfToContainer("../assets/docs/unit7-manual.pdf", "pdfViewer", "pdfStatus");
+    });
+  </script>
+</body>
+</html>
