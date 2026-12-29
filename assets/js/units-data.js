@@ -2,7 +2,7 @@
 // ★ 作業 4 YouTube 連結設定區（把你的 YouTube 網址貼到引號裡存檔推送，網站會自動嵌入播放！）
 //    支援格式：https://youtu.be/xxxx 或 https://www.youtube.com/watch?v=xxxx 或 Shorts 網址
 // =========================================================================
-window.UNIT4_YOUTUBE_URL = "";
+window.UNIT4_YOUTUBE_URL = "https://youtu.be/VtHdeTeyWxM";
 
 // =========================================================================
 // 9 個單元結構化清單（供首頁九宮格、詳情頁側欄與前後頁導覽共用）
@@ -42,10 +42,10 @@ window.PORTFOLIO_UNITS = [
     id: 4,
     code: "04 / 09",
     coord: "ROW 2 · COL 1",
-    tag: "YouTube 預留",
-    tagStyle: "amber",
+    tag: "AI 影音創作",
+    tagStyle: "",
     unitTitle: "【單元4】AI 多媒體與影音創作",
-    workTitle: "《作業 4 影音成果（YouTube 預留區）》",
+    workTitle: "《工程師的營造夢：何宗銘 90 秒 AI 自我介紹影片》",
     href: "units/unit4.html"
   },
   {
