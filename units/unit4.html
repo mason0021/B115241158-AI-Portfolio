@@ -48,7 +48,8 @@
           <p class="detail-subtitle">《工程師的營造夢：何宗銘 90 秒 AI 自我介紹影片》</p>
         </div>
         <div class="detail-actions">
-          <a id="ytExternalBtn" href="#ytStage" target="_blank" rel="noopener" class="btn btn-primary" style="display:none;">前往 YouTube 觀看 ↗</a>
+          <a id="ytExternalBtn" href="https://youtu.be/VtHdeTeyWxM" target="_blank" rel="noopener" class="btn btn-primary">前往 YouTube 觀看 ↗</a>
+          <a href="../assets/video/unit4_intro_1080p.mp4" download="B115241158_何宗銘_單元4自我介紹影片_1080p.mp4" class="btn btn-outline">下載 1080p MP4</a>
         </div>
       </div>
     </div>
@@ -60,24 +61,27 @@
         <section class="panel">
           <div class="panel-title">
             <span>YouTube 16:9 響應式影片展示區</span>
-            <span id="ytModeBadge" class="code-chip font-mono">YOUTUBE SLOT READY</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" id="modeYtBtn" class="btn btn-primary btn-sm">▶ YouTube 播放</button>
+              <button type="button" id="modeMp4Btn" class="btn btn-outline btn-sm">🎬 站內 1080p 直播</button>
+              <span id="ytModeBadge" class="code-chip font-mono">YOUTUBE EMBEDDED ✓</span>
+            </div>
           </div>
 
           <div id="ytStage" class="embed-frame-wrap ratio-16-9">
-            <div class="yt-placeholder">
-              <div class="yt-play-badge" aria-hidden="true">▶</div>
-              <h3 style="font-size:1.1rem;">作業 4 YouTube 影片嵌入預留空間</h3>
-              <p style="max-width:520px;font-size:0.88rem;">
-                本頁已內建響應式 16:9 YouTube 播放器。只需將你的 YouTube 網址貼入
-                <code class="font-mono">assets/js/units-data.js</code> 第 5 行的
-                <code class="font-mono">window.UNIT4_YOUTUBE_URL</code>（支援標準網址、youtu.be 短網址與 Shorts），推送後即自動完成免登入公開嵌入！
-              </p>
-              <div class="yt-test-bar">
-                <input id="ytPreviewInput" type="url" placeholder="可先在此貼上 YouTube 連結即時預覽嵌入效果..." />
-                <button type="button" id="ytPreviewBtn" class="btn btn-primary btn-sm">即時預覽</button>
-              </div>
-            </div>
+            <iframe
+              id="ytIframe"
+              src="https://www.youtube.com/embed/VtHdeTeyWxM?rel=0&amp;modestbranding=1"
+              title="【單元4】工程師的營造夢：何宗銘 90 秒 AI 自我介紹影片"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
           </div>
+          <p style="margin-top:10px;font-size:0.84rem;opacity:0.8;">
+            直接點擊上方播放器即可在網頁內播放 YouTube 影片；若遇網路或瀏覽器限制無法載入 YouTube，可點右上角「🎬 站內 1080p 直播」無縫切換站內原檔播放。
+          </p>
         </section>
 
         <section class="panel">
@@ -137,37 +141,56 @@
   <script src="../assets/js/main.js"></script>
   <script>
     (function () {
+      const DEFAULT_YT_URL = window.UNIT4_YOUTUBE_URL || "https://youtu.be/VtHdeTeyWxM";
+
+      function setButtonActive(mode) {
+        const ytBtn = document.getElementById("modeYtBtn");
+        const mp4Btn = document.getElementById("modeMp4Btn");
+        if (!ytBtn || !mp4Btn) return;
+        if (mode === "yt") {
+          ytBtn.className = "btn btn-primary btn-sm";
+          mp4Btn.className = "btn btn-outline btn-sm";
+        } else {
+          ytBtn.className = "btn btn-outline btn-sm";
+          mp4Btn.className = "btn btn-primary btn-sm";
+        }
+      }
+
       function mountYouTube(url) {
-        const videoId = window.extractYouTubeId(url);
-        if (!videoId) return false;
+        const videoId = window.extractYouTubeId(url) || "VtHdeTeyWxM";
         const stage = document.getElementById("ytStage");
         const extBtn = document.getElementById("ytExternalBtn");
         const badge = document.getElementById("ytModeBadge");
         stage.innerHTML =
-          '<iframe src="https://www.youtube-nocookie.com/embed/' +
+          '<iframe id="ytIframe" src="https://www.youtube.com/embed/' +
           videoId +
-          '?rel=0" title="作業 4 YouTube 影片成果" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+          '?rel=0&modestbranding=1" title="【單元4】工程師的營造夢：何宗銘 90 秒 AI 自我介紹影片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
         if (extBtn) {
-          extBtn.href = "https://www.youtube.com/watch?v=" + videoId;
+          extBtn.href = "https://youtu.be/" + videoId;
           extBtn.style.display = "inline-flex";
         }
         if (badge) badge.textContent = "YOUTUBE EMBEDDED ✓";
+        setButtonActive("yt");
         return true;
       }
 
+      function mountLocalMp4() {
+        const stage = document.getElementById("ytStage");
+        const badge = document.getElementById("ytModeBadge");
+        stage.innerHTML =
+          '<video controls playsinline preload="metadata" poster="../assets/img/unit4_poster.jpg" style="width:100%;height:100%;display:block;background:#000;object-fit:contain;">' +
+          '<source src="../assets/video/unit4_intro_1080p.mp4" type="video/mp4" />' +
+          "您的瀏覽器不支援 HTML5 影片播放，請點擊右上角前往 YouTube 觀看。" +
+          "</video>";
+        if (badge) badge.textContent = "DIRECT 1080P MP4 ✓";
+        setButtonActive("mp4");
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
-        if (window.UNIT4_YOUTUBE_URL) {
-          mountYouTube(window.UNIT4_YOUTUBE_URL);
-        }
-        const btn = document.getElementById("ytPreviewBtn");
-        const input = document.getElementById("ytPreviewInput");
-        if (btn && input) {
-          btn.addEventListener("click", function () {
-            if (!mountYouTube(input.value)) {
-              alert("請貼上有效的 YouTube 影片連結（例如 https://youtu.be/... 或 https://www.youtube.com/watch?v=...）");
-            }
-          });
-        }
+        const ytBtn = document.getElementById("modeYtBtn");
+        const mp4Btn = document.getElementById("modeMp4Btn");
+        if (ytBtn) ytBtn.addEventListener("click", function () { mountYouTube(DEFAULT_YT_URL); });
+        if (mp4Btn) mp4Btn.addEventListener("click", mountLocalMp4);
       });
     })();
   </script>
